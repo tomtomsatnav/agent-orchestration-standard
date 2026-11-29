@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/tomtomsatnav/agent-orchestration-standard/actions/workflows/ci.yml/badge.svg)](https://github.com/tomtomsatnav/agent-orchestration-standard/actions/workflows/ci.yml)
 
+<!-- yarkr:badges:start -->
+[![Indexed on Yarkr](https://api.yarkr.com/functions/v1/api/api/v1/badges/repos/tomtomsatnav/agent-orchestration-standard/version.svg)](https://yarkr.com/arks/tomtomsatnav/agent-orchestration-standard)
+<!-- yarkr:badges:end -->
+
 > **The dashboard now lives in [Fenceline](https://github.com/tomtomsatnav/fenceline).** Same live view of your Claude Code sessions, plus plain-English fences that warn or block when an agent strays outside the area you meant, a map of each agent's route through the repo, and published eval results. Its `make install` removes this plugin first, so switching over is one command.
 
 **A read-only live monitor for Claude Code.** It shows what your sessions and subagents are doing (agents, tasks, tokens, cost, file conflicts, alerts) as a streaming graph in the browser, a terminal view (`aos-dash`), an MCP server and a status line. It never starts, stops or steers agents. Local-only, zero dependencies.
@@ -37,6 +41,39 @@ Then start a new Claude Code session and open http://127.0.0.1:4318 (the page is
 **Lowest overhead:** run `aos-dash` for the terminal view (no browser tab, no animation), and set the graph's `Streams` button to `Lines`.
 
 <p align="center"><a href="docs/screenshots.md"><img src="docs/screenshots/08-terminal.png" alt="Terminal dashboard (aos-dash)" width="620"></a></p>
+
+<!-- yarkr:install:start -->
+## Install with Yarkr
+
+This repo is indexed on [Yarkr](https://yarkr.com/arks/tomtomsatnav/agent-orchestration-standard) as the ark [tomtomsatnav/agent-orchestration-standard](https://yarkr.com/arks/tomtomsatnav/agent-orchestration-standard), so its skills install into Claude Code, Codex, Cursor and other agent harnesses with one command.
+
+### CLI
+
+Install the whole ark, which Yarkr keeps equal to this repo:
+
+```bash
+npx yarkr-cli sync tomtomsatnav/agent-orchestration-standard
+```
+
+Or add individual skills:
+
+```bash
+npx yarkr-cli add skill:tomtomsatnav/agent-orchestration-standard/dash
+npx yarkr-cli add skill:tomtomsatnav/agent-orchestration-standard/dashboard
+```
+
+No Node.js? `curl -fsSL https://yarkr.com/install.sh | sh` (macOS, Linux) or `irm https://yarkr.com/install.ps1 | iex` (Windows PowerShell) installs `yarkr` as a standalone binary; then type `yarkr` in place of `npx yarkr-cli`.
+
+### MCP
+
+Connect your agent to the ark over MCP:
+
+```bash
+npx yarkr-cli mcp add tomtomsatnav/agent-orchestration-standard
+```
+
+Or point any MCP client at `https://api.yarkr.com/functions/v1/api/mcp/o/tomtomsatnav/agent-orchestration-standard`.
+<!-- yarkr:install:end -->
 
 ## GOALS panel
 
