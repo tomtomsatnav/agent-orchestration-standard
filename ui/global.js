@@ -202,11 +202,11 @@
       fetchJson('/api/history?limit=2000').then(function (j) {
         safe(function () {
           var f = Date.parse(j && j.first_ts), l = Date.parse(j && j.last_ts);
-          if (!j || !(j.count > 0) || !isFinite(f) || !isFinite(l)) { H.count = 0; syncReplayUi(); return; }
+          if (!j || !(j.count > 0) || !isFinite(f) || !isFinite(l)) { H.count = 0; H.at = 0; syncReplayUi(); return; }
           H.first = f; H.last = Math.max(l, f + 1000); H.count = j.count; H.markers = j.markers || []; H.at = Date.now();
           syncReplayUi(); if (R.open) { drawTicks(); paintHead(); }
         });
-      }, function () { /* no history endpoint: stay hidden */ });
+      }, function () { H.at = 0; /* fetch failed: the next live state tries again */ });
     });
   }
   function isLiveState(st) { return !!(st && st.mode === 'live'); }
